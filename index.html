@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore and prepare premium savory snacks, salty nibbles, and spicy mixes. Experience recipes interactively in 3D.">
+  <title>CrunchLabs | Premium Savory Snack Portal & 3D Prep Lab</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Local Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-cookie-bite"></i> CrunchLabs
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#explore">Snack Portal</a></li>
+        <li><a href="#prep-lab">3D Prep Lab</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="#explore" class="btn-primary">
+          Explore Portal <i class="fa-solid fa-circle-chevron-right"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-fire-flame-curved"></i> The Ultimate Salty Cravings
+      </div>
+      <h1>Crafting the <br><span class="text-gradient-spicy">Perfect Crunch</span></h1>
+      <p>Dive into our premium portal dedicated to salty nibbles, spiced snack mixes, and savory treats. Learn how to mix, season, and roast them in our interactive 3D kitchen assistant.</p>
+      
+      <div class="hero-actions">
+        <a href="#explore" class="btn-primary">View Snacks <i class="fa-solid fa-compass"></i></a>
+        <a href="#prep-lab" class="btn-secondary">Enter 3D Prep Lab <i class="fa-solid fa-cube"></i></a>
+      </div>
+    </div>
+    
+    <div class="hero-3d-container">
+      <div class="glow-orb"></div>
+      <canvas id="hero-canvas"></canvas>
+    </div>
+  </section>
+
+  <!-- Snacks Explore Section -->
+  <section id="explore" class="section-container">
+    <div class="section-header">
+      <h2>Savory Collections</h2>
+      <p>Browse through our hand-picked categories of salty snacks, crunchy nibbles, and savory mixes designed to delight your taste buds.</p>
+    </div>
+
+    <!-- Categories Filters -->
+    <div class="categories-filter">
+      <button class="filter-btn active" data-category="all">
+        <i class="fa-solid fa-border-all"></i> All Cravings
+      </button>
+      <button class="filter-btn" data-category="mix">
+        <i class="fa-solid fa-blender"></i> Snack Mixes
+      </button>
+      <button class="filter-btn" data-category="nibbles">
+        <i class="fa-solid fa-ellipsis-h"></i> Salty Nibbles
+      </button>
+      <button class="filter-btn" data-category="salty">
+        <i class="fa-solid fa-pizza-slice"></i> Salty Classics
+      </button>
+    </div>
+
+    <!-- Snacks Grid -->
+    <div class="snacks-grid" id="snacks-grid">
+      <!-- Snack Card 1 -->
+      <div class="snack-card" data-category="mix" data-snack-id="bombay-mix" style="--glow-color: var(--primary-glow)">
+        <div class="snack-card-inner">
+          <div class="card-content-wrapper">
+            <div class="snack-card-bg-glow"></div>
+            <div class="snack-badge">Spicy Mix</div>
+            
+            <div class="snack-visual-box">
+              <!-- Inline SVG placeholder that looks premium -->
+              <svg class="snack-preview-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="bowl-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="40" fill="url(#bowl-glow)" />
+                <!-- Bowl outline -->
+                <ellipse cx="50" cy="65" rx="35" ry="12" fill="none" stroke="#f59e0b" stroke-width="2" />
+                <ellipse cx="50" cy="65" rx="33" ry="10" fill="#1e1b18" />
+                <!-- Mix particles inside bowl -->
+                <circle cx="40" cy="60" r="3" fill="#ef4444" />
+                <circle cx="48" cy="58" r="4" fill="#f59e0b" />
+                <circle cx="58" cy="61" r="3" fill="#10b981" />
+                <circle cx="45" cy="64" r="2.5" fill="#f59e0b" />
+                <circle cx="52" cy="63" r="3.5" fill="#84cc16" />
+                <rect x="35" y="55" width="2" height="8" transform="rotate(30 35 55)" fill="#eab308" rx="1" />
+                <rect x="55" y="53" width="2.5" height="10" transform="rotate(-40 55 53)" fill="#eab308" rx="1" />
+                <rect x="44" y="50" width="2" height="7" transform="rotate(15 44 50)" fill="#eab308" rx="1" />
+              </svg>
+            </div>
+            
+            <div class="snack-info">
+              <h3>Bombay Snack Mix</h3>
+              <p>An explosive sweet & spicy combination of crunchy chickpea flour strands (sev), fried lentils, peanuts, and aromatic spices.</p>
+            </div>
+            
+            <div class="snack-footer">
+              <span class="snack-difficulty"><i class="fa-solid fa-bolt"></i> Easy Prep</span>
+              <span class="snack-action-link">Prepare <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Snack Card 2 -->
+      <div class="snack-card" data-category="nibbles" data-snack-id="garlic-almonds" style="--glow-color: var(--secondary-glow)">
+        <div class="snack-card-inner">
+          <div class="card-content-wrapper">
+            <div class="snack-card-bg-glow"></div>
+            <div class="snack-badge">Savory Nibbles</div>
+            
+            <div class="snack-visual-box">
+              <svg class="snack-preview-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="nut-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ef4444" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="40" fill="url(#nut-glow)" />
+                <ellipse cx="50" cy="65" rx="35" ry="12" fill="none" stroke="#ef4444" stroke-width="2" />
+                <ellipse cx="50" cy="65" rx="33" ry="10" fill="#1e1b18" />
+                <!-- Almond shapes -->
+                <path d="M42,56 C38,58 35,63 42,65 C48,63 45,58 42,56 Z" fill="#b45309" />
+                <path d="M56,58 C52,60 50,65 56,66 C61,64 59,60 56,58 Z" fill="#78350f" />
+                <path d="M48,51 C45,53 44,58 49,59 C53,57 51,52 48,51 Z" fill="#92400e" />
+                <!-- Garlic cloves -->
+                <path d="M35,62 C34,60 36,57 38,58 C40,59 39,63 35,62 Z" fill="#f3f4f6" />
+                <path d="M63,60 C62,58 64,55 66,56 C68,57 67,61 63,60 Z" fill="#f3f4f6" />
+              </svg>
+            </div>
+            
+            <div class="snack-info">
+              <h3>Rosemary Garlic Almonds</h3>
+              <p>Gourmet almonds slow-roasted with virgin olive oil, crushed fresh rosemary, sea salt crystals, and caramelized garlic cloves.</p>
+            </div>
+            
+            <div class="snack-footer">
+              <span class="snack-difficulty"><i class="fa-solid fa-bolt"></i> Quick Roast</span>
+              <span class="snack-action-link">Prepare <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Snack Card 3 -->
+      <div class="snack-card" data-category="salty" data-snack-id="potato-crisps" style="--glow-color: var(--accent-glow)">
+        <div class="snack-card-inner">
+          <div class="card-content-wrapper">
+            <div class="snack-card-bg-glow"></div>
+            <div class="snack-badge">Salty Classic</div>
+            
+            <div class="snack-visual-box">
+              <svg class="snack-preview-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="crisp-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="40" fill="url(#crisp-glow)" />
+                <ellipse cx="50" cy="68" rx="35" ry="10" fill="none" stroke="#10b981" stroke-width="2" />
+                <ellipse cx="50" cy="68" rx="33" ry="8" fill="#1e1b18" />
+                <!-- Potato Chips stacked -->
+                <path d="M40,58 Q50,54 60,58 Q50,62 40,58 Z" fill="#fbbf24" stroke="#d97706" stroke-width="0.5" />
+                <path d="M38,53 Q48,49 58,53 Q48,57 38,53 Z" fill="#f59e0b" stroke="#d97706" stroke-width="0.5" />
+                <path d="M44,48 Q54,44 64,48 Q54,52 44,48 Z" fill="#fbbf24" stroke="#b45309" stroke-width="0.5" />
+                <!-- Herb seasoning dots -->
+                <circle cx="45" cy="52" r="0.7" fill="#047857" />
+                <circle cx="52" cy="51" r="0.6" fill="#047857" />
+                <circle cx="48" cy="50" r="0.8" fill="#047857" />
+                <circle cx="53" cy="47" r="0.5" fill="#047857" />
+              </svg>
+            </div>
+            
+            <div class="snack-info">
+              <h3>Sea Salt Potato Crisps</h3>
+              <p>Paper-thin, golden potato slices fried to crunchy perfection, sprinkled with crushed Himalayan sea salt and rosemary herbs.</p>
+            </div>
+            
+            <div class="snack-footer">
+              <span class="snack-difficulty"><i class="fa-solid fa-bolt"></i> Crispy Fry</span>
+              <span class="snack-action-link">Prepare <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Snack Card 4 -->
+      <div class="snack-card" data-category="salty" data-snack-id="salty-popcorn" style="--glow-color: var(--primary-glow)">
+        <div class="snack-card-inner">
+          <div class="card-content-wrapper">
+            <div class="snack-card-bg-glow"></div>
+            <div class="snack-badge">Salty Classic</div>
+            
+            <div class="snack-visual-box">
+              <svg class="snack-preview-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="pop-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#eab308" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="40" fill="url(#pop-glow)" />
+                <!-- Popcorn Box outline -->
+                <path d="M35,45 L38,75 L62,75 L65,45 Z" fill="#ef4444" />
+                <!-- Red & white stripes -->
+                <path d="M39,45 L41,75 L45,75 L43,45 Z" fill="#ffffff" />
+                <path d="M47,45 L48,75 L52,75 L51,45 Z" fill="#ffffff" />
+                <path d="M55,45 L55,75 L59,75 L59,45 Z" fill="#ffffff" />
+                <!-- Popcorn pieces sticking out -->
+                <circle cx="42" cy="42" r="5" fill="#fef08a" />
+                <circle cx="48" cy="38" r="6" fill="#ffffff" />
+                <circle cx="54" cy="40" r="5.5" fill="#fef08a" />
+                <circle cx="58" cy="44" r="5" fill="#ffffff" />
+                <circle cx="49" cy="44" r="5" fill="#fef08a" />
+                <!-- Small details -->
+                <circle cx="46" cy="37" r="2.5" fill="#eab308" />
+                <circle cx="52" cy="39" r="2" fill="#eab308" />
+              </svg>
+            </div>
+            
+            <div class="snack-info">
+              <h3>Salted Butter Popcorn</h3>
+              <p>Light and fluffy gourmet popcorn kernels popped and coated in rich, melted clarified butter and fine popcorn salt crystals.</p>
+            </div>
+            
+            <div class="snack-footer">
+              <span class="snack-difficulty"><i class="fa-solid fa-bolt"></i> Fun Pop</span>
+              <span class="snack-action-link">Prepare <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Preparation Lab Portal -->
+  <section id="prep-lab" class="prep-lab-section section-container">
+    <div class="section-header">
+      <h2>3D Preparation Lab</h2>
+      <p>Simulate preparation steps in real-time 3D. Click on one of the snacks above to load it, then assemble, season, and heat it step-by-step.</p>
+    </div>
+
+    <div class="prep-lab-container">
+      
+      <!-- 3D Canvas Viewport Column -->
+      <div class="viewport-wrapper">
+        <div class="canvas-container glass-panel">
+          <div class="canvas-overlay-top">
+            <div class="snack-title-badge" id="canvas-snack-title">
+              <i class="fa-solid fa-kitchen-set"></i> Bombay Snack Mix
+            </div>
+            <div class="canvas-instruction">
+              <i class="fa-solid fa-arrows-spin"></i> Drag to rotate, Scroll to zoom
+            </div>
+          </div>
+          
+          <canvas id="prep-canvas"></canvas>
+          
+          <div class="canvas-overlay-bottom">
+            <div class="prep-indicators">
+              <div class="indicator-item" id="ind-base"><i class="fa-solid fa-circle-check"></i> Base Loaded</div>
+              <div class="indicator-item" id="ind-season"><i class="fa-solid fa-circle-check"></i> Seasoning Applied</div>
+              <div class="indicator-item" id="ind-mix"><i class="fa-solid fa-circle-check"></i> Mixed / Tossed</div>
+              <div class="indicator-item" id="ind-heat"><i class="fa-solid fa-circle-check"></i> Roasted / Cooked</div>
+            </div>
+            <button class="camera-reset-btn" id="camera-reset" title="Reset Camera View">
+              <i class="fa-solid fa-arrows-to-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Prep Lab Control Buttons -->
+        <div class="prep-controls-box">
+          <button class="step-control-btn active" id="btn-step-base">
+            <i class="fa-solid fa-mortar-pestle"></i>
+            <span>1. Load Base</span>
+          </button>
+          <button class="step-control-btn" id="btn-step-season" disabled>
+            <i class="fa-solid fa-pepper-hot"></i>
+            <span>2. Season</span>
+          </button>
+          <button class="step-control-btn" id="btn-step-mix" disabled>
+            <i class="fa-solid fa-hands-holding"></i>
+            <span>3. Toss & Mix</span>
+          </button>
+          <button class="step-control-btn" id="btn-step-heat" disabled>
+            <i class="fa-solid fa-temperature-arrow-up"></i>
+            <span>4. Roast / Pop</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Recipe & Cooking Portal Column -->
+      <div class="recipe-panel glass-panel" style="padding: 2.5rem;">
+        <div class="recipe-header">
+          <h3 id="recipe-name">Bombay Snack Mix</h3>
+          <div class="recipe-meta">
+            <span class="meta-pill" id="recipe-prep-time"><i class="fa-regular fa-clock"></i> Prep: 10 mins</span>
+            <span class="meta-pill" id="recipe-difficulty"><i class="fa-solid fa-gauge-simple-high"></i> Easy</span>
+            <span class="meta-pill" id="recipe-servings"><i class="fa-solid fa-users"></i> Yields: 4 Bowls</span>
+          </div>
+        </div>
+
+        <p class="recipe-description" id="recipe-desc">
+          An explosive sweet & spicy combination of crunchy chickpea flour strands (sev), fried lentils, peanuts, and aromatic spices.
+        </p>
+
+        <div class="recipe-body-grid">
+          
+          <!-- Checklist of Ingredients -->
+          <div class="ingredients-box">
+            <h4><i class="fa-solid fa-basket-shopping"></i> Ingredients</h4>
+            <ul class="ingredients-list" id="ingredients-list">
+              <!-- Populated by JavaScript -->
+            </ul>
+          </div>
+
+          <!-- Step-by-Step guide linking to 3D controls -->
+          <div class="prep-steps-box">
+            <h4><i class="fa-solid fa-list-check"></i> Instructions</h4>
+            <div class="prep-instructions-list" id="prep-instructions">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Nutrition Summary Table -->
+        <div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-heart-pulse"></i> Nutritional Value (Per Serving)</h4>
+          <div class="nutrition-grid">
+            <div class="nutrition-item">
+              <span class="nutrition-val" id="nutr-cal">210</span>
+              <span class="nutrition-lbl">Calories</span>
+            </div>
+            <div class="nutrition-item">
+              <span class="nutrition-val" id="nutr-fat">12g</span>
+              <span class="nutrition-lbl">Total Fat</span>
+            </div>
+            <div class="nutrition-item">
+              <span class="nutrition-val" id="nutr-carb">18g</span>
+              <span class="nutrition-lbl">Carbs</span>
+            </div>
+            <div class="nutrition-item">
+              <span class="nutrition-val" id="nutr-protein">6g</span>
+              <span class="nutrition-lbl">Protein</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Cook Assistant Floating Widget -->
+  <div class="cook-assistant">
+    <button class="assistant-btn" id="assistant-toggle" title="Click for Interactive Assistance">
+      <i class="fa-solid fa-headset"></i>
+    </button>
+    <div class="assistant-menu glass-panel" id="assistant-menu">
+      <h4><i class="fa-solid fa-robot"></i> Prep Guide Assistant</h4>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Activate tools to help you roast and prepare salty delicacies hands-free.</p>
+      <div class="assistant-options">
+        <button class="assistant-opt-btn" id="btn-read-steps">
+          <i class="fa-solid fa-volume-high"></i> Read Instructions Out Loud
+        </button>
+        <button class="assistant-opt-btn" id="btn-timer-start">
+          <i class="fa-solid fa-stopwatch"></i> Start 5-Minute Roast Timer
+        </button>
+        <button class="assistant-opt-btn" id="btn-tips">
+          <i class="fa-solid fa-lightbulb"></i> Show Crunchy Tips
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="margin-bottom: 0.5rem;">
+          <i class="fa-solid fa-cookie-bite"></i> CrunchLabs
+        </a>
+        <p>Your ultimate interactive laboratory for delicious snack mixes, crunchy salted nuts, and roasted savory nibbles. Explore and visualize recipes in 3D.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#explore">Snack Portal</a></li>
+          <li><a href="#prep-lab">3D Prep Lab</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Snacks</h4>
+        <ul>
+          <li><a href="#prep-lab" onclick="selectSnackById('bombay-mix')">Bombay Snack Mix</a></li>
+          <li><a href="#prep-lab" onclick="selectSnackById('garlic-almonds')">Rosemary Garlic Almonds</a></li>
+          <li><a href="#prep-lab" onclick="selectSnackById('potato-crisps')">Sea Salt Potato Crisps</a></li>
+          <li><a href="#prep-lab" onclick="selectSnackById('salty-popcorn')">Salted Butter Popcorn</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 CrunchLabs. Made with love for premium savory bites.</p>
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js Library CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- OrbitControls CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  
+  <!-- Interactive 3D and App Scripts -->
+  <script src="three-prep.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
